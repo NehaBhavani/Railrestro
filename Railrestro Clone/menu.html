@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RailRestro Menu</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+
+  <nav class="navbar">
+
+    <div class="logo">railrestro</div>
+
+    <ul class="nav-links">
+
+      <li><a href="index.html">HOME</a></li>
+      <li><a href="track.html">TRACK ORDER</a></li>
+      <li><a href="profile.html">PROFILE</a></li>
+
+    </ul>
+
+  </nav>
+
+  <!-- TRAIN DETAILS -->
+
+  <div class="train-details">
+
+    <h2>Train Details</h2>
+
+    <div class="train-card" id="trainInfo"></div>
+
+  </div>
+
+  <!-- DELIVERY STATION -->
+
+  <div class="delivery-station">
+
+    <h2>Food Delivery Station</h2>
+
+    <div class="station-card">
+
+      <p id="stationText"></p>
+
+    </div>
+
+  </div>
+
+  <!-- PASSENGER DETAILS -->
+
+  <div class="seat-details">
+
+    <h2>Passenger Details</h2>
+
+    <div class="seat-card" id="seatInfo"></div>
+
+  </div>
+
+  <!-- FOOD MENU -->
+
+  <section class="food-section">
+
+    <h2>Popular Food Items</h2>
+
+    <div class="food-grid">
+
+      <div class="food-card">
+
+        <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38">
+
+        <h3>Pizza</h3>
+
+        <p>₹199</p>
+
+        <button onclick="addToCart('Pizza',199)">
+          Add
+        </button>
+
+      </div>
+
+      <div class="food-card">
+
+        <img src="https://images.unsplash.com/photo-1631452180539-96aca7d48617">
+
+        <h3>South Indian Meals</h3>
+
+        <p>₹149</p>
+
+        <button onclick="addToCart('South Indian Meals',149)">
+          Add
+        </button>
+
+      </div>
+
+      <div class="food-card">
+
+        <img src="https://images.unsplash.com/photo-1631515243349-e0cb75fb8d3a">
+
+        <h3>Hyderabadi Biryani</h3>
+
+        <p>₹219</p>
+
+        <button onclick="addToCart('Hyderabadi Biryani',219)">
+          Add
+        </button>
+
+      </div>
+
+      <div class="food-card">
+
+        <img src="https://images.unsplash.com/photo-1585032226651-759b368d7246">
+
+        <h3>Veg Fried Rice</h3>
+
+        <p>₹169</p>
+
+        <button onclick="addToCart('Veg Fried Rice',169)">
+          Add
+        </button>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- CART -->
+
+  <div class="cart-box">
+
+    <h2>Your Cart</h2>
+
+    <div id="cartItems"></div>
+
+    <h3 id="total">Total: ₹0</h3>
+
+    <button onclick="checkout()">
+      Proceed to Pay
+    </button>
+
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+
+</html>

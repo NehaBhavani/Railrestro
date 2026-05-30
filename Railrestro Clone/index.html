@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RailRestro Clone</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+
+  <nav class="navbar">
+
+    <div class="logo">railrestro</div>
+
+    <ul class="nav-links">
+
+      <li><a href="#">LOCATIONS</a></li>
+      <li><a href="track.html">TRACK ORDER</a></li>
+      <li><a href="group-order.html">GROUP ORDER</a></li>
+      <li><a href="jain-food.html">JAIN FOOD</a></li>
+      <li><a href="login.html">LOGIN</a></li>
+
+    </ul>
+
+  </nav>
+
+  <!-- HERO -->
+
+  <section class="hero">
+
+    <div class="hero-left">
+
+      <h1>Order Delicious Food on Trains Online</h1>
+
+      <p>Fresh & Hygienic Food Delivered at Your Train Seat</p>
+
+    </div>
+
+    <div class="hero-right">
+
+      <img src="https://cdn-icons-png.flaticon.com/512/3075/3075977.png">
+
+    </div>
+
+  </section>
+
+  <!-- BOOKING SECTION -->
+
+  <section class="booking-section">
+
+    <p class="subtitle">
+      Order Fresh, Delicious & Hygienic Meals Onboard Trains
+    </p>
+
+    <div class="tabs">
+
+      <button class="active" id="pnrTab" onclick="showPNR()">
+        Order Via PNR
+      </button>
+
+      <button id="trainTab" onclick="showTrain()">
+        Order Via Train No.
+      </button>
+
+    </div>
+
+    <div class="booking-box">
+
+      <!-- PNR SECTION -->
+
+      <div id="pnrSection">
+
+        <input
+          type="text"
+          id="pnr"
+          placeholder="Enter 10 Digit PNR No."
+          onkeyup="loadPNRStations()"
+        >
+
+        <select id="pnrStation">
+
+          <option>Select Delivery Station</option>
+
+        </select>
+
+        <button onclick="placeOrder()">
+          Order Now
+        </button>
+
+      </div>
+
+      <!-- TRAIN SECTION -->
+
+      <div id="trainSection" style="display:none;">
+
+        <input
+          type="text"
+          id="trainNumber"
+          placeholder="Enter Train No / Train Name"
+          onkeyup="loadStations()"
+        >
+
+        <input
+          type="date"
+          id="boardingDate"
+        >
+
+        <select id="trainStation">
+
+          <option>Select Delivery Station</option>
+
+        </select>
+
+        <button onclick="searchTrain()">
+          Order Now
+        </button>
+
+      </div>
+
+      <p>🎉 3.5 Cr+ meals delivered in trains</p>
+
+    </div>
+
+  </section>
+
+  <!-- FOOD SECTION -->
+
+  <section class="food-section">
+
+    <h2>Enjoy Hygienic Food on Train</h2>
+
+    <div class="food-grid">
+
+      <div class="food-card">
+
+        <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38">
+
+        <h3>Pizza</h3>
+
+        <p>Starting ₹199</p>
+
+      </div>
+
+      <div class="food-card">
+
+        <img src="https://images.unsplash.com/photo-1631452180539-96aca7d48617">
+
+        <h3>South Indian Meals</h3>
+
+        <p>Starting ₹149</p>
+
+      </div>
+
+      <div class="food-card">
+
+        <img src="https://images.unsplash.com/photo-1550547660-d9450f859349">
+
+        <h3>Burger Combo</h3>
+
+        <p>Starting ₹179</p>
+
+      </div>
+
+      <div class="food-card">
+
+        <img src="https://images.unsplash.com/photo-1631515243349-e0cb75fb8d3a">
+
+        <h3>Hyderabadi Biryani</h3>
+
+        <p>Starting ₹219</p>
+
+      </div>
+
+      <div class="food-card">
+
+        <img src="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398">
+
+        <h3>Paneer Butter Masala</h3>
+
+        <p>Starting ₹199</p>
+
+      </div>
+
+      <div class="food-card">
+
+        <img src="https://images.unsplash.com/photo-1585032226651-759b368d7246">
+
+        <h3>Veg Fried Rice</h3>
+
+        <p>Starting ₹169</p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer class="footer">
+
+    <h2>railrestro</h2>
+
+    <p>Fresh Food Delivery in Trains Across India</p>
+
+    <div class="footer-links">
+
+      <a href="#">About</a>
+
+      <a href="#">Contact</a>
+
+      <a href="#">Privacy Policy</a>
+
+    </div>
+
+  </footer>
+
+  <!-- LOADER -->
+
+  <div id="loader">
+
+    <div class="spinner"></div>
+
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+
+</html>

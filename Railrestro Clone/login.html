@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>RailRestro Login</title>
+
+  <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+  <div class="login-container">
+
+    <div class="login-box">
+
+      <h1>railrestro</h1>
+
+      <p>Login with Mobile Number</p>
+
+      <!-- MOBILE INPUT -->
+
+      <div id="mobileSection">
+
+        <input
+          type="text"
+          id="mobile"
+          placeholder="Enter Mobile Number"
+          maxlength="10"
+        >
+
+        <button onclick="sendOTP()">
+          Send OTP
+        </button>
+
+      </div>
+
+      <!-- OTP INPUT -->
+
+      <div id="otpSection" style="display:none;">
+
+        <input
+          type="text"
+          id="otp"
+          placeholder="Enter OTP"
+          maxlength="4"
+        >
+
+        <button onclick="verifyOTP()">
+          Login
+        </button>
+
+      </div>
+
+      <p id="loginMessage"></p>
+
+    </div>
+
+  </div>
+
+  <script>
+
+    let generatedOTP = "";
+
+    function sendOTP(){
+
+      let mobile =
+      document.getElementById("mobile").value;
+
+      if(mobile.length != 10){
+
+        alert("Please Enter Valid Mobile Number");
+
+        return;
+
+      }
+
+      generatedOTP =
+      Math.floor(1000 + Math.random() * 9000);
+
+      alert(
+        "Demo OTP: " + generatedOTP
+      );
+
+      document.getElementById("otpSection").style.display =
+      "block";
+
+      document.getElementById("loginMessage").innerHTML =
+      "OTP Sent Successfully ✅";
+
+    }
+
+    function verifyOTP(){
+
+      let otp =
+      document.getElementById("otp").value;
+
+      if(otp == generatedOTP){
+
+        localStorage.setItem(
+          "user",
+          "LoggedIn"
+        );
+
+        alert("Login Successful 🎉");
+
+        window.location.href =
+        "index.html";
+
+      }
+
+      else{
+
+        alert("Invalid OTP");
+
+      }
+
+    }
+
+  </script>
+
+</body>
+
+</html>
